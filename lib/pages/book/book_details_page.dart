@@ -1,0 +1,21 @@
+import 'package:flutter/material.dart';
+
+class BookDetailsPage extends StatefulWidget {
+  const BookDetailsPage({super.key, required this.bookId});
+
+  final String bookId;
+
+  @override
+  State<BookDetailsPage> createState() => _BookDetailsPageState();
+}
+
+class _BookDetailsPageState extends State<BookDetailsPage> {
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(
+        child: Text('Book Details Page'),
+      ),
+    );
+  }
+}
