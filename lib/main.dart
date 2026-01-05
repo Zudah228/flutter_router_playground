@@ -22,7 +22,7 @@ class MainAppState extends State<MainApp> {
     PlatformDispatcher.instance.defaultRouteName,
   );
   late final routerConfig = RouterConfig<Uri>(
-    routerDelegate: FrostRouterDelegate(
+    routerDelegate: UriRouterDelegate(
       uri: _initialUri,
       pageBuilder: pageBuilder,
     ),
@@ -33,18 +33,11 @@ class MainAppState extends State<MainApp> {
     routeInformationParser: UriRouteInformationParser(),
   );
 
-  FrostRouterDelegate get routerDelegate => routerConfig.routerDelegate as FrostRouterDelegate;
+  UriRouterDelegate get routerDelegate =>
+      routerConfig.routerDelegate as UriRouterDelegate;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(routerConfig: routerConfig);
-  }
-}
-
-class UriRouteInformationParser extends RouteInformationParser<Uri> {
-  const UriRouteInformationParser();
-  @override
-  Future<Uri> parseRouteInformation(RouteInformation state) async {
-    return state.uri;
   }
 }

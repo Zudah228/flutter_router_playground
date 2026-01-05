@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_router_playground/main.dart';
+import 'package:flutter_router_playground/router/page_builder.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  static const name = 'home';
+
+  static Page page() {
+    return defaultPageBuilder(child: HomePage(), name: name);
+  }
 
   @override
   State<HomePage> createState() => _HomePageState();

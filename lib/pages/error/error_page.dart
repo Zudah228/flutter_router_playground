@@ -10,6 +10,28 @@ class ErrorPage extends StatefulWidget {
 class _ErrorPageState extends State<ErrorPage> {
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text('Error Page')));
+    final themeData = Theme.of(context);
+    final colorScheme = themeData.colorScheme;
+    final textTheme = themeData.textTheme;
+
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisAlignment: .center,
+          children: [
+            Icon(
+              Icons.error,
+              color: colorScheme.error,
+              size: 64,
+            ),
+            SizedBox(height: 24),
+            Text(
+              'Error Page',
+              style: textTheme.labelSmall,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

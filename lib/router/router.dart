@@ -1,10 +1,22 @@
 import 'package:flutter/material.dart';
 
-class FrostRouterDelegate extends RouterDelegate<Uri>
+class UriRouterDelegate extends RouterDelegate<Uri>
     with PopNavigatorRouterDelegateMixin, ChangeNotifier {
-  FrostRouterDelegate({required Uri uri, required this.pageBuilder})
-    : _uri = uri,
-      _pages = pageBuilder(uri);
+  UriRouterDelegate({
+    required Uri uri,
+    required this.pageBuilder,
+    this.onUriChanged,
+    GlobalKey<NavigatorState>? navigatorKey,
+  }) : _uri = uri,
+       _pages = pageBuilder(uri),
+       navigatorKey =
+           navigatorKey ?? GlobalKey<NavigatorState>(debugLabel: 'root');
+
+  final PageBuilder pageBuilder;
+  final ValueChanged<Uri>? onUriChanged;
+
+  @override
+  final GlobalKey<NavigatorState> navigatorKey;
 
   Uri _uri;
 
@@ -14,8 +26,6 @@ class FrostRouterDelegate extends RouterDelegate<Uri>
     _pages = pageBuilder(value);
     notifyListeners();
   }
-
-  final PageBuilder pageBuilder;
 
   List<Page> _pages;
 
@@ -36,10 +46,15 @@ class FrostRouterDelegate extends RouterDelegate<Uri>
 
     notifyListeners();
   }
-
-  @override
-  GlobalKey<NavigatorState> get navigatorKey =>
-      GlobalKey<NavigatorState>(debugLabel: 'root');
 }
 
 typedef PageBuilder = List<Page> Function(Uri uri);
+
+class UriRouteInformationParser extends RouteInformationParser<Uri> {
+  const UriRouteInformationParser();
+
+  @override
+  Future<Uri> parseRouteInformation(RouteInformation routeInformation) async {
+    return routeInformation.uri;
+  }
+}

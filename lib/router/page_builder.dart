@@ -10,7 +10,7 @@ List<Page> pageBuilder(Uri uri) {
 
   final pages = <Page>[];
 
-  pages.add(_defaultPage(child: HomePage(), name: 'home'));
+  pages.add(HomePage.page());
 
   if (pathSegments.isEmpty) {
     return pages;
@@ -19,39 +19,41 @@ List<Page> pageBuilder(Uri uri) {
   final initialPathSegment = pathSegments.first;
   final nextPathSegment = pathSegments.elementAtOrNull(1);
   switch (initialPathSegment) {
-    case 'books':
-      switch (nextPathSegment) {
-        case 'new':
-          pages.add(
-            _defaultPage(
-              child: BookRegisterPage(),
-              name: 'new-book',
-            ),
-          );
-        case _:
-          pages.add(_defaultPage(child: BookListPage(), name: 'books'));
+    case BookListPage.page:
+      pages.add(BookListPage.page());
 
-          if (nextPathSegment case final bookId?) {
-            pages.add(
-              _defaultPage(
-                child: BookDetailsPage(bookId: bookId),
-                name: 'book-details',
-              ),
-            );
-          }
+      switch (nextPathSegment) {
+        case BookRegisterPage.path:
+          pages.add(BookRegisterPage.page());
+        case String():
+          pages.add(BookDetailsPage.page(bookId: nextPathSegment));
       }
 
     default:
-      pages.add(_defaultPage(child: ErrorPage(), name: 'error'));
+      pages.add(defaultPageBuilder(child: ErrorPage(), name: 'error'));
   }
 
   return pages;
 }
 
-Page _defaultPage({required Widget child, required String name}) {
+Page defaultPageBuilder({required Widget child, required String name}) {
   return MaterialPage(
     name: name,
     key: ValueKey(name),
     child: child,
   );
+}
+
+extension _PageBuilderUtils on List<Page> {
+  void match({
+    required String segment,
+    required Map<String, Page> pages,
+    Page Function()? whenNull,
+  }) {
+    final page = pages[segment] ?? whenNull?.call();
+
+    if (page != null) {
+      add(page);
+    }
+  }
 }
