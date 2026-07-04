@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_web_plugins/flutter_web_plugins.dart';
 
 class UriRouterDelegate extends RouterDelegate<Uri>
     with PopNavigatorRouterDelegateMixin, ChangeNotifier {
@@ -24,6 +26,9 @@ class UriRouterDelegate extends RouterDelegate<Uri>
   set uri(Uri value) {
     _uri = value;
     _pages = pageBuilder(value);
+    SystemNavigator.routeInformationUpdated(
+      uri: value,
+    );
     notifyListeners();
   }
 
@@ -34,6 +39,7 @@ class UriRouterDelegate extends RouterDelegate<Uri>
     return Navigator(
       key: navigatorKey,
       onDidRemovePage: (page) {
+        // TODO: uriを更新する
         _pages.remove(page);
       },
       pages: _pages,
@@ -46,6 +52,8 @@ class UriRouterDelegate extends RouterDelegate<Uri>
 
     notifyListeners();
   }
+
+  static void removeHashtag() => setUrlStrategy(PathUrlStrategy());
 }
 
 typedef PageBuilder = List<Page> Function(Uri uri);

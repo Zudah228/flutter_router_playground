@@ -7,6 +7,8 @@ import 'package:flutter_router_playground/router/router.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
+  UriRouterDelegate.removeHashtag();
+
   runApp(const MainApp());
 }
 

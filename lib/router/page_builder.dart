@@ -5,6 +5,7 @@ import 'package:flutter_router_playground/pages/book/book_register_page.dart';
 import 'package:flutter_router_playground/pages/error/error_page.dart';
 import 'package:flutter_router_playground/pages/home/home_page.dart';
 
+// TODO: 関数ではなく、宣言的なクラスを定義
 List<Page> pageBuilder(Uri uri) {
   final pathSegments = uri.pathSegments;
 
@@ -19,13 +20,13 @@ List<Page> pageBuilder(Uri uri) {
   final initialPathSegment = pathSegments.first;
   final nextPathSegment = pathSegments.elementAtOrNull(1);
   switch (initialPathSegment) {
-    case BookListPage.page:
+    case BookListPage.path:
       pages.add(BookListPage.page());
 
       switch (nextPathSegment) {
         case BookRegisterPage.path:
           pages.add(BookRegisterPage.page());
-        case String():
+        case String() when nextPathSegment.isNotEmpty:
           pages.add(BookDetailsPage.page(bookId: nextPathSegment));
       }
 

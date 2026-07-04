@@ -23,7 +23,6 @@ class _BookDetailsPageState extends State<BookDetailsPage> {
   @override
   Widget build(BuildContext context) {
     final themeData = Theme.of(context);
-    final colorScheme = themeData.colorScheme;
     final textTheme = themeData.textTheme;
 
     return Scaffold(

@@ -36,7 +36,7 @@ class _BookListPageState extends State<BookListPage> {
                 context
                     .findAncestorStateOfType<MainAppState>()!
                     .routerDelegate
-                    .setInitialRoutePath(Uri.parse('books/$index'));
+                    .setInitialRoutePath(Uri.parse('/books/$index'));
               },
             ),
           );
@@ -48,7 +48,7 @@ class _BookListPageState extends State<BookListPage> {
           context
               .findAncestorStateOfType<MainAppState>()!
               .routerDelegate
-              .setNewRoutePath(Uri.parse('books/new'));
+              .setNewRoutePath(Uri.parse('/books/new'));
         },
         child: Icon(Icons.add),
       ),
